@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Free Fire Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #0f0f0f;
+      color: #fff;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background-color: #1c1c1c;
+      height: 100vh;
+      padding: 20px;
+      position: fixed;
+      transition: 0.3s;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 30px;
+      color: #ffb400;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #fff;
+      padding: 12px 0;
+      text-decoration: none;
+      border-bottom: 1px solid #333;
+      transition: 0.2s;
+    }
+
+    .sidebar a:hover {
+      background-color: #333;
+    }
+
+    /* Main content */
+    .main {
+      margin-left: 220px;
+      padding: 20px;
+      width: 100%;
+      transition: 0.3s;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      color: #ffb400;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: #1e1e1e;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(255, 180, 0, 0.2);
+    }
+
+    .card h3 {
+      color: #ffb400;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    /* Toggle button */
+    .toggle-btn {
+      background: none;
+      border: none;
+      color: #ffb400;
+      font-size: 24px;
+      cursor: pointer;
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        position: absolute;
+        left: -220px;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .sidebar.active {
+        left: 0;
+      }
+
+      .main {
+        margin-left: 0;
+      }
+
+      .toggle-btn {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar" id="sidebar">
+    <h2>🔥 Free Fire</h2>
+    <a href="#">Dashboard</a>
+    <a href="#">My Stats</a>
+    <a href="#">Matches</a>
+    <a href="#">Leaderboard</a>
+    <a href="#">Settings</a>
+  </div>
+
+  <div class="main">
+    <header>
+      <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+      <h1>Welcome, Survivor!</h1>
+    </header>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Rank</h3>
+        <p>Diamond IV</p>
+      </div>
+      <div class="card">
+        <h3>Kills</h3>
+        <p>236</p>
+      </div>
+      <div class="card">
+        <h3>Matches</h3>
+        <p>142</p>
+      </div>
+      <div class="card">
+        <h3>Win Rate</h3>
+        <p>24%</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('active');
+    }
+  </script>
+</body>
+</html>
